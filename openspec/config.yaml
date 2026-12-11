@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  本项目为北京交通大学《人工智能》基础课程项目，目标运行平台为百度飞桨 AI Studio（项目 ID：10946326，截止时间：2026-12-31 08:00）。
+  运行环境约束：Python 3.7、PaddlePaddle 2.2.2（禁止使用 Python 3.8+ 语法特性及高版本 PaddlePaddle 独占 API）。
+  平台目录约定：挂载数据集位于 /home/aistudio/data（含 MNIST.zip、cifar-10-python.tar.gz、新冠辅助诊断数据集.zip、images.zip），持久化工作目录位于 /home/aistudio/work，第三方持久化库位于 /home/aistudio/external-libraries。
+  最终交付物包括两项：AI Studio 上可运行的源码 / Notebook，以及包含问题建模、方法描述、实验结果分析、贡献与分工的实验报告。
+  语言约定：所有文档、规格说明、变更提案与代码注释全程使用简体中文（代码标识符、路径、API 名称保持英文原样）。
+
+rules:
+  proposal:
+    - 必须明确所选数据集、任务目标、评价指标与验证方式；在用户未选定具体数据集前，不预设具体模型实现细节。
+    - 变更范围需同时考虑代码实现与实验报告所需素材的产出。
+  specs:
+    - 使用简体中文清晰描述需求边界、输入输出格式与可验证的验收场景。
+    - 数据路径与实验数据要求需明确区分平台路径与本地测试路径，禁止虚构实验指标。
+  design:
+    - 架构与代码设计必须兼容 Python 3.7 与 PaddlePaddle 2.2.2。
+    - 必须实现 AI Studio Linux 路径（/home/aistudio/data、/home/aistudio/work）与本地开发路径的配置分离。
+    - 需包含固定随机种子、训练日志记录（Loss 与 Accuracy）与结果保存方案，确保实验可复现。
+  tasks:
+    - 将任务拆解为可独立执行和验证的步骤，覆盖数据解压与检查、数据集预处理、模型定义与训练、验证评估、结果可视化及实验报告素材整理。
+    - 涉及实验结果汇报的任务，只能记录真实运行输出的指标，严禁编造准确率、Loss 数值或图表。
