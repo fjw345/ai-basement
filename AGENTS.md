@@ -7,31 +7,33 @@
 - **项目名称**：人工智能基础课程项目（北京交通大学《人工智能》课程作业）
 - **目标平台**：百度飞桨 AI Studio（项目 ID：`10946326`）
 - **截止时间**：`2026-12-31 08:00`
-- **当前状态**：项目尚未开始编码，AI Studio 原始模板无预置起始代码或题面文件。详细任务拆解见 [作业说明.md](./作业说明.md)。
+- **当前状态**：已选定 **`CIFAR-10` 图像分类** 作为课程项目选题，本地已准备数据集目录 `cifar-10-python/cifar-10-batches-py/`，现进入实验方案设计与编码阶段。详细任务背景见 [作业说明.md](./作业说明.md)。
 
-## 2. 运行环境与目录约定（AI Studio 侧）
+## 2. 运行环境与目录约定（本地训练 + AI Studio 提交）
 
-编写需要在 AI Studio Notebook 中运行的代码时，需遵守以下目标环境限制：
+本项目采用 **“本地 RTX 4060 GPU 训练调参 + AI Studio 兼容提交”** 模式：
 
-- **Python 版本**：`Python 3.7`（注意避免使用 Python 3.8+ 才引入的语法，如海象运算符 `:=`、仅限高版本的类型注解语法 `list[str]` / `int | None` 等）。
-- **深度学习框架**：默认预装 `PaddlePaddle 2.2.2`（`import paddle`）。如非必要或用户明确要求，优先使用 `PaddlePaddle 2.2.2` 兼容的 API，避免使用更高版本 PaddlePaddle 新增或已废弃的接口。
-- **平台目录结构**：
-  - 数据集挂载目录：`/home/aistudio/data`（只读或原始压缩包存放位置）
-  - 持久化工作目录：`/home/aistudio/work`（重启后保留的文件应存放在此目录）
-  - 第三方扩展库目录（如需要持久化安装）：`/home/aistudio/external-libraries`
+- **本地训练侧**：
+  - 使用本地 `RTX 4060` GPU 完成数据预处理、模型训练与多组对比实验；本地数据集目录为 `cifar-10-python/cifar-10-batches-py/`。
+  - 代码必须集中管理路径与运行配置，实现本地 Windows 路径与 AI Studio Linux 路径的清晰分离。
+- **AI Studio 提交侧**：
+  - **Python 版本**：`Python 3.7`（避免使用 Python 3.8+ 才引入的语法，如海象运算符 `:=`、高版本类型注解语法 `list[str]` / `int | None` 等）。
+  - **深度学习框架**：默认预装 `PaddlePaddle 2.2.2`（`import paddle`）。如非必要或用户明确要求切换为 PyTorch，优先使用 `PaddlePaddle 2.2.2` 兼容的 API，避免使用更高版本 PaddlePaddle 新增或已废弃的接口。
+  - **平台目录结构**：
+    - 数据集挂载目录：`/home/aistudio/data`（`cifar-10-python.tar.gz` 所在只读/原始压缩包目录）
+    - 持久化工作目录：`/home/aistudio/work`（解压后的数据、权重与输出结果存放目录）
+    - 第三方扩展库目录（如需要持久化安装）：`/home/aistudio/external-libraries`
 
-## 3. 可选数据集与任务边界
+## 3. 已选数据集与任务边界
 
-挂载的数据集（ID：`143050`）包含 4 个压缩包，位于 `/home/aistudio/data` 下：
+本项目聚焦于 **CIFAR-10 图像分类任务**：
 
-1. `MNIST.zip`：手写数字识别（`MNIST_data/` 下为 `ubyte.gz`）
-2. `cifar-10-python.tar.gz`：CIFAR-10 图像分类（`cifar-10-batches-py/`）
-3. `新冠辅助诊断数据集.zip`：肺部 CT 图像分类（含 `NonCOVID/` 等类别目录）
-4. `images.zip`：人脸识别（`images/face/<人物名称>/...jpeg`）
+- **目标数据集**：`cifar-10-python.tar.gz`（解压后为 `cifar-10-batches-py/`），共 10 类、60,000 张 `32×32` 彩色图像（`data_batch_1`~`data_batch_5` 共 50,000 张训练图，`test_batch` 共 10,000 张测试图）。
+- **平台其余数据集说明**：挂载数据集（ID：`143050`）中其余 3 个压缩包（`MNIST.zip`、`新冠辅助诊断数据集.zip`、`images.zip`）仅作为作业背景记录，**不纳入本项目编码与实验范围**。
 
 **Agent 行为准则**：
-- 在用户尚未选定具体数据集前，不要擅自假定题目并编写完整训练代码；应先确认用户选择的数据集、是否单人/组队以及是否有特定模型要求。
-- 编写数据解压与读取脚本时，注意检查目标路径是否存在并处理好路径拼接（兼容 AI Studio Linux 路径，若本地测试则做好路径配置分离）。
+- 围绕 CIFAR-10 开展可复现的对比实验设计（如 Baseline CNN 与适配 `32×32` 小图的 ResNet 改进模型），明确训练集/验证集划分方式，禁止在未验证测试集之前调参泄露测试信息。
+- 编写数据解压与读取脚本时，必须兼容直接读取本地 `cifar-10-python/cifar-10-batches-py/` 与从 `/home/aistudio/data/cifar-10-python.tar.gz` 解压读取，检查目标路径是否存在并处理好跨平台路径拼接。
 
 ## 4. 交付物要求
 
@@ -59,10 +61,10 @@
    - `src/` 或 `notebooks/`：数据处理与模型训练源码 / Notebook 文件
    - `docs/` 或根目录文档：作业说明与实验报告素材（如 [作业说明.md](./作业说明.md)）
 2. **开发流程约定（Spec-Driven）**：
-   - 选定数据集后，较大功能或实验方案变更优先通过 OpenSpec 工作流（如 `/opsx:propose` → `/opsx:apply` → `/opsx:archive`）先明确提案、规格与任务清单，再编写代码实现，保持实验设计与代码同步。
+   - 围绕已选定的 CIFAR-10 图像分类任务，较大功能、模型结构或实验方案变更优先通过 OpenSpec 工作流（如 `/opsx:propose` → `/opsx:apply` → `/opsx:archive`）先明确提案、规格与任务清单，再编写代码实现，保持实验设计与代码同步。
 3. **代码与实验复现约定**：
-   - 固定随机种子（如 `paddle.seed` / `numpy.random.seed`），集中管理超参数与路径配置，做好 AI Studio 与本地测试路径分离。
-   - 严格遵守 `Python 3.7` 与 `PaddlePaddle 2.2.2` 兼容性。
+   - 固定随机种子（如 `paddle.seed` / `numpy.random.seed`），集中管理超参数与路径配置，做好本地（RTX 4060）与 AI Studio 路径分离。
+   - 严格遵守 `Python 3.7` 与 `PaddlePaddle 2.2.2` 兼容性（若未明确切换框架）。
    - 所有实验准确率、Loss 等数据必须来自真实运行日志，禁止虚构或估算结果。
 4. **命名与文档约定**：
    - 代码文件、函数与变量使用英文 `snake_case`（类使用 `PascalCase`）；文档、提交说明与代码注释统一使用简体中文。

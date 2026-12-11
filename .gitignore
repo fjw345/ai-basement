@@ -1,0 +1,32 @@
+# 虚拟环境与包缓存
+.venv/
+venv/
+env/
+.pip_tmp/
+*.egg-info/
+
+# Python 运行缓存与 Notebook 临时文件
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# 压缩包
+*.tar.gz
+*.zip
+
+# 模型权重与大体积训练产物
+*.pdparams
+*.pdopt
+*.pdmodel
+*.pth
+*.pt
+
+# IDE 与系统临时文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/
