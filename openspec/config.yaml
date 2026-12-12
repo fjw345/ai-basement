@@ -1,23 +1,24 @@
 schema: spec-driven
 
 context: |
-  本项目为北京交通大学《人工智能》基础课程项目，已选定数据集为 CIFAR-10（10 类 32×32 彩色图像分类，50,000 张训练样本 + 10,000 张测试样本）。
-  目标提交平台为百度飞桨 AI Studio（项目 ID：10946326，截止时间：2026-12-31 08:00）；开发与运行模式为“本地 RTX 4060 GPU 训练与对比实验 + AI Studio 兼容提交”。
-  数据路径约定：本地数据目录为 cifar-10-python/cifar-10-batches-py/；AI Studio 平台原始压缩包位于 /home/aistudio/data/cifar-10-python.tar.gz（解压至 /home/aistudio/work 或运行目录），持久化输出位于 /home/aistudio/work。
-  环境兼容约束：目标提交环境为 Python 3.7、PaddlePaddle 2.2.2，源码需保持 Python 3.7 语法与 PaddlePaddle 2.2.2 API 兼容性（如用户后续明确切换为 PyTorch 路线再另行更新）。
-  最终交付物包括两项：AI Studio 上可运行的源码 / Notebook，以及包含问题建模、方法描述、实验结果分析、贡献与分工的实验报告。
+  本项目为北京交通大学《人工智能》基础课程项目，采用 5 人团队协作模式（3 名实验开发者 Dev-1/Dev-2/Dev-3 + 2 名实验报告写作者 Writer-1/Writer-2）。
+  已选定数据集为 CIFAR-10（10 类 32×32 彩色图像分类，50,000 张训练样本 + 10,000 张测试样本）。
+  目标提交平台为百度飞桨 AI Studio（项目 ID：10946326，截止时间：2026-12-31 08:00）；开发与运行模式为“团队本地 NVIDIA GPU（如 RTX 4060）并行训练调参 + AI Studio 兼容提交”。
+  数据与产物路径约定：本地开发机数据目录为 cifar-10-python/cifar-10-batches-py/；AI Studio 平台原始压缩包位于 /home/aistudio/data/cifar-10-python.tar.gz（解压至 /home/aistudio/work），持久化输出位于 /home/aistudio/work；所有权重、日志与图表统一落盘至项目工作区 outputs/。
+  环境兼容约束：目标提交环境为 Python 3.7、PaddlePaddle 2.2.2，源码需保持 Python 3.7 语法与 PaddlePaddle 2.2.2 API 兼容性（本地开发机可使用高版本 Python 与 paddlepaddle-gpu 3.x）。
+  最终交付物包括两项：实验开发组主责的 AI Studio 可运行源码 / Notebook，以及实验报告组主责的四板块实验报告（问题建模、方法描述、实验结果分析、贡献与分工）。
   语言约定：所有文档、规格说明、变更提案与代码注释全程使用简体中文（代码标识符、路径、API 名称保持英文原样）。
 
 rules:
   proposal:
-    - 围绕 CIFAR-10 图像分类明确实验目标、多组对比实验设计（如 Baseline CNN 与 ResNet 改进路线）与评价指标（整体 Accuracy、分类别准确率、混淆矩阵等）。
-    - 变更范围需同时考虑可运行代码实现与实验报告所需可视化/定量素材的产出。
+    - 围绕 CIFAR-10 图像分类明确实验目标、多组对比实验设计、评价指标及 5 人团队职责边界。
+    - 变更范围需同时考虑代码/模型交付与实验报告素材及图表交接。
   specs:
-    - 使用简体中文清晰定义 CIFAR-10 数据读取与训练/验证/测试划分边界、模型对比边界、路径配置分离与可验证的验收场景，禁止虚构实验指标。
+    - 使用简体中文清晰定义 CIFAR-10 数据读取与划分边界、模块化模型工厂、跨机实验汇总规范及 Dev-Writer 交接要求，禁止虚构实验指标。
   design:
-    - 架构与代码设计必须兼容 Python 3.7 与 PaddlePaddle 2.2.2 API（若未切换框架）。
-    - 必须实现本地训练环境（RTX 4060）与 AI Studio Linux 路径（/home/aistudio/data、/home/aistudio/work）的配置分离。
-    - 需包含固定随机种子、每轮 Loss/Accuracy 日志记录与最佳模型权重/图表保存方案，确保实验可复现。
+    - 架构与代码设计必须兼容 Python 3.7 与 PaddlePaddle 2.2.2 API，同时支持团队成员在本地 GPU 上并行开展实验。
+    - 必须实现团队本地开发路径与 AI Studio Linux 路径（/home/aistudio/data、/home/aistudio/work）的配置分离，并明确跨机日志聚合与文码对齐机制。
+    - 需包含固定随机种子、每轮 Loss/Accuracy 日志记录与工作区 outputs/ 权重/图表保存方案，确保跨人可复现。
   tasks:
-    - 将任务拆解为可独立执行和验证的步骤，覆盖数据读取与检查、Baseline 与改进模型实现、对比实验与消融运行、混淆矩阵/训练曲线/典型误判可视化、AI Studio 适配检查及实验报告素材整理。
-    - 涉及实验结果汇报的任务，只能记录真实运行输出的指标，严禁编造准确率、Loss 数值或图表。
+    - 任务清单必须明确标注 5 人角色归属（[Dev-1]、[Dev-2]、[Dev-3]、[Writer-1]、[Writer-2]）与可并行阶段，覆盖数据管道、模型实现、引擎联调、分组实验运行、可视化及报告统稿。
+    - 涉及实验结果汇报与交接的任务，只能引用真实运行输出的日志与图表，严禁编造准确率、Loss 数值或图表。
