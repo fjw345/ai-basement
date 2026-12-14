@@ -23,6 +23,10 @@ __pycache__/
 *.pdmodel
 *.pth
 *.pt
+# 工作区 outputs/ 内仅忽略大体积权重；metrics.json / summary.csv / figures/*.png 等轻量产物可入库
+outputs/**/*.pdparams
+outputs/**/*.pdopt
+outputs/**/*.pdmodel
 
 # IDE 与系统临时文件
 .vscode/
