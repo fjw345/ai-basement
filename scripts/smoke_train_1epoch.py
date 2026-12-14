@@ -34,11 +34,11 @@ def set_seed(seed):
 
 
 def build_optimizer(opt_cfg, params):
-    """按配置构造优化器，兼容 Paddle 2.2.2 与 3.x 的 SGD momentum 传参差异。
+    """按配置构造优化器，兼容 PaddlePaddle 2.2.2 与 3.x。
 
-    Paddle 2.x: SGD(..., momentum=0.9) 直接传参；
-    Paddle 3.x: SGD 构造不再接受 momentum 关键字，需通过参数组 dict 传入。
-    ⚠️ Dev-3 的 src/engine.py 应采用同样的兼容处理。
+    说明：在 PaddlePaddle 2.2.2 与 3.x 中，`paddle.optimizer.SGD` 本身均不接受
+    `momentum` 关键字；带动量的 SGD 应统一使用原生支持的 `paddle.optimizer.Momentum`。
+    ⚠️ Dev-3 的 src/engine.py 应采用同样的写法。
     """
     if opt_cfg["type"] == "adam":
         return paddle.optimizer.Adam(
@@ -48,19 +48,12 @@ def build_optimizer(opt_cfg, params):
         )
     momentum = opt_cfg.get("momentum", 0.9)
     weight_decay = opt_cfg.get("weight_decay", 0.0)
-    try:
-        return paddle.optimizer.SGD(
-            learning_rate=opt_cfg["lr"],
-            momentum=momentum,
-            weight_decay=weight_decay,
-            parameters=params,
-        )
-    except TypeError:
-        return paddle.optimizer.SGD(
-            learning_rate=opt_cfg["lr"],
-            weight_decay=weight_decay,
-            parameters=[{"params": params, "momentum": momentum}],
-        )
+    return paddle.optimizer.Momentum(
+        learning_rate=opt_cfg["lr"],
+        momentum=momentum,
+        weight_decay=weight_decay,
+        parameters=params,
+    )
 
 
 def run_one(model_name, train_ds, cfg, max_steps):
