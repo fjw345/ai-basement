@@ -1,0 +1,4 @@
+﻿exp_name,model_name,owner,label,augment,epochs,batch_size,total_params,trainable_params,best_epoch,best_val_acc,test_acc,test_loss,macro_f1,total_train_time_sec,smoke_test,device,paddle_version,seed
+exp0_mlp,mlp,Dev-1,全连接基线,True,1,128,1710346,1708810,1,0.4064,0.4134,1.637768,0.402584,17.756,True,gpu:0,3.3.1,42
+exp1_lenet5,lenet5,Dev-1,早期浅层 CNN 基线,True,1,128,62006,62006,1,0.447,0.4629,1.510087,0.456789,16.214,True,gpu:0,3.3.1,42
+exp2_vgg11_bn,vgg11_bn,Dev-1,深层纯 3x3 卷积堆叠代表,True,1,128,9236618,9231114,1,0.5058,0.5122,1.4792,0.478606,19.519,True,gpu:0,3.3.1,42
