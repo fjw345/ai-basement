@@ -22,7 +22,7 @@
 
 ## 4. 方案 A 全量对比与消融实验分组执行（阶段 4 并行）
 
-- [ ] 4.1 [Dev-1] 运行基线与纯卷积对照组 `exp0_mlp`（40 epochs）、`exp1_lenet5`（40 epochs）与 `exp2_vgg11_bn`（80 epochs），核验 `outputs/exp0_mlp/`、`outputs/exp1_lenet5/` 与 `outputs/exp2_vgg11_bn/` 真实指标日志与权重落盘
+- [x] 4.1 [Dev-1] 运行基线与纯卷积对照组 `exp0_mlp`（40 epochs）、`exp1_lenet5`（40 epochs）与 `exp2_vgg11_bn`（80 epochs），核验 `outputs/exp0_mlp/`、`outputs/exp1_lenet5/` 与 `outputs/exp2_vgg11_bn/` 真实指标日志与权重落盘
 - [ ] 4.2 [Dev-2] 运行 ResNet 双首层对照组与主力增强消融组 `exp3a_resnet18_imagenet_stem`（80 epochs）、`exp3b_resnet18_cifar`（100 epochs）与 `exp3c_resnet18_no_aug`（100 epochs），核验各自真实日志与测试评估结果
 - [ ] 4.3 [Dev-2] 运行轻量密集网络进阶组 `exp4_densenet_cifar`（100 epochs），并与 `Dev-1` 产物汇合刷新 `outputs/summary.csv`，核验全部 7 组真实测试结果完整无缺（M2 数据冻结点）
 
