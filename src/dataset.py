@@ -54,8 +54,11 @@ def resolve_data_dir(data_dir=None):
         if resolved:
             return resolved
 
-    # 走到这里说明探测与解压均失败，config.resolve_data_dir() 会抛出清晰错误
-    return config.resolve_data_dir(data_dir)
+    # 走到这里说明压缩包解压后仍未命中有效数据目录，显式抛出异常避免返回空串
+    raise FileNotFoundError(
+        "已尝试从 {0} 解压至 {1}，但仍未找到完整的 CIFAR-10 数据目录（期望目录：{2}）。"
+        .format(tar_path, config.AISTUDIO_WORK_DIR, config.AISTUDIO_EXTRACTED_DIR)
+    )
 
 
 def stratified_split(labels):
