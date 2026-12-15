@@ -2,7 +2,9 @@
 
 **适用分支**：`Dev-2`
 **计划依据**：`openspec/changes/cifar10-classic-cnn-evolution/` 中的任务清单、模型规格与项目协作流程
-**当前结论**：模型实现、六模型动态校验与 Dev-2 四组实验配置核对已完成。M1 结构、参数量和配置交接资料已整理在本文档，OpenSpec 的 Writer-1 任务 `2.4` 待报告组完成文案整合。正式实验仍需等待 Dev-3 训练入口就绪并完成全组冒烟联调。
+**更新时间**：2026-12-15
+
+Dev-2 已完成模型实现、联合校验和四组正式训练。七组正式指标已汇总到 `outputs/summary.csv`，`exp3b` 的混淆矩阵和错分记录可供 Dev-3 绘图。
 
 ## 一、当前代码状态
 
@@ -11,9 +13,10 @@
 - `src/models/baseline.py` 实现了 `MLP`、`LeNet-5` 和 `VGG-11 (BN)`。
 - `src/models/advanced.py` 已实现 ResNet-18 双首层变体与 DenseNet-BC，`src/models/__init__.py` 的 `build_model()` 已注册全部六种模型，`count_parameters()` 保持统一可用。
 - `scripts/verify_models.py` 覆盖基线模型，`scripts/verify_advanced_models.py` 面向六种模型检查输出、反向传播、参数统计和 Python 3.7 AST。
-- 当前尚无 `src/engine.py` 和 `run_experiments.py`，因此正式实验入口尚未就绪。
 - 本机已创建独立 Conda 环境 `ai-basement-dev2-py311`（Python 3.11.18、Paddle GPU 3.3.1），RTX 4060 可被识别为 `gpu:0`。仓库 `.venv` 仍是早前准备的 Python 3.13 环境，不用于本次 GPU 校验。
-- `outputs/` 尚无实验指标或权重产物。OpenSpec 任务 `2.2`、`2.3` 已完成，正式实验 `4.2`、`4.3` 仍待训练引擎和实际训练。
+- Dev-3 的 `ce4a93f` 已交付 `src/engine.py` 和 `run_experiments.py`（OpenSpec `3.1`–`3.3`）。`origin/dev3` 的 `0b41fdd` 包含三组基线冒烟日志，均为 `smoke_test=true`、1 epoch。
+- `origin/dev-1-data-baseline` 的 `0b4b2f5` 已包含 Dev-3 的训练入口和数据读取修正，并交付 `exp0`、`exp1`、`exp2` 的正式 `metrics.json`（`smoke_test=false`，历史分别为 40、40、80 轮）及三行 `summary.csv`。汇总以这次提交的三份 JSON 为基线来源，权重按团队约定留在训练机。
+- Dev-2 已在 `450bf47` 合入 `0b4b2f5`。OpenSpec 中 Dev-2 主责的 `2.2`、`2.3`、`4.2`、`4.3` 均已完成，`2.4` 待 Writer-1 整合方法文案。
 
 ### 已执行进度（2026-12-14）
 
@@ -69,7 +72,7 @@
 
 - [x] 将 `resnet18_imagenet_stem`、`resnet18_cifar`、`densenet_cifar` 注册进 `build_model()`。
 - [x] 验证 `count_parameters()` 对三种新模型返回正确的总参数量与可训练参数量。
-- [x] 确认模型默认输出 10 类。Dev-3 训练入口尚未提供，接口联调待阶段 E 完成。
+- [x] 确认模型默认输出 10 类，训练入口联调见阶段 E。
 
 ### 阶段 C：完成 M1 模型库联合校验
 
@@ -77,7 +80,7 @@
 - [x] 对六种模型分别执行一次交叉熵损失计算和反向传播，确认无形状或梯度错误。
 - [x] 打印并记录六种模型参数量，供 Writer-1 核对报告中的网络参数表。
 - [x] 对新增及相关 `src/*.py` 执行 Python 3.7 AST 语法检查。
-- [ ] 更新模型校验覆盖范围。可扩展 `scripts/verify_models.py`，若 Dev-1 正在修改该文件，则另建 Dev-2 专用校验脚本，避免覆盖对方改动。
+- [x] 使用独立的 `scripts/verify_advanced_models.py` 覆盖六种模型，保留 Dev-1 的基线校验脚本。
 - [x] 在实现和验证证据齐全后勾选 OpenSpec 任务 `2.2`、`2.3`。
 
 **完成标准**：六种模型均通过形状检查；Dev-2 三种模型均通过反向传播；语法检查通过；最终结构和参数量可复核。
@@ -109,35 +112,51 @@
 | `exp3c_resnet18_no_aug` | `resnet18_cifar` | 100 | 关 | SGD，lr=0.1，momentum=0.9，weight decay=5e-4 |
 | `exp4_densenet_cifar` | `densenet_cifar` | 100 | 开 | SGD，lr=0.1，momentum=0.9，weight decay=1e-4 |
 
-对照关系为 `exp3a` 与 `exp3b` 比较 ResNet 首层适配，`exp3b` 与 `exp3c` 比较随机数据增强的影响，`exp4` 与 CIFAR 版 ResNet 比较 DenseNet-BC 结构。报告中的准确率和 Loss 仍须等待正式训练日志。
+`exp3b` 与 `exp3c` 的配置仅切换随机数据增强，可用于增强消融。`exp3a` 与 `exp3b` 同时存在首层、训练轮数（80/100）和余弦调度周期差异，报告应将结果描述为两套预设的对照。`exp4` 与 `exp3b` 的权重衰减也有差异，适合比较各自预设下的参数效率和表现。
 
-### 阶段 E：等待训练入口并参加全组冒烟联调
+### 阶段 E：同步团队代码并验证训练入口
 
-该阶段依赖 Dev-3 完成 `src/engine.py` 与 `run_experiments.py`。等待期间可完成模型实现和独立校验，不应手工伪造正式实验指标。
+- [x] 2026-12-15 在隔离工作树组合 `0b4b2f5` 的入口与 `a495164` 的模型代码，在本机 RTX 4060 上通过 7 组端到端冒烟，逐组核验了最佳权重、1 轮历史、10,000 张测试图的评估和汇总。3 份正式基线 JSON 与 `0b4b2f5` 的内容一致。组合版本的 12 个 Python 文件通过 Python 3.7 AST 检查。
+- [x] 本地合并提交 `450bf47` 已纳入 Dev-3 的训练入口和 Dev-1 的三组正式基线日志。OpenSpec `tasks.md` 中 Dev-1 的 `1.1`–`1.4`、`2.1`、`4.1`，Dev-3 的 `3.1`–`3.3`，以及 Dev-2 的 `2.2`、`2.3` 均保留为完成状态。
+- [ ] 向 Dev-3 交接组合版本的联调证据，由其确认团队分支的 `3.4`。若合入后的训练源码发生变化，在该分支复跑全组冒烟。
 
-- [ ] 确认统一入口可按 `config.EXPERIMENTS` 构建 Dev-2 四组模型。
-- [ ] 参加全组 `--smoke-test`，检查训练、验证、最佳权重保存、测试评估和 `metrics.json` 写入链路。
-- [ ] 若出现接口问题，依据真实报错修复模型或与 Dev-3 协调入口契约。
-- [ ] 冒烟通过后再开始长轮次训练。
+切换到 `ai-basement-dev2-py311` 并按上文配置 CUDA DLL 路径。在仓库根目录运行冒烟命令，写入独立输出目录以保护正式基线日志和权重。
+
+```powershell
+python run_experiments.py --exp all --smoke-test --output-dir outputs/smoke --num-workers 0
+```
+
+核验 7 组均为 `gpu:0`，各自产出单轮历史、最佳权重和 10,000 张测试图的评估，且 `outputs/smoke/summary.csv` 包含 7 行 `smoke_test=True`。测试结果仅用于验证链路，训练配置和权重选择使用训练集与验证集。
 
 ### 阶段 F：运行 Dev-2 四组正式实验并完成 M2
 
-使用本机 GPU 和统一实验入口运行，实验配置以 `src/config.py` 为准：
+本机 GPU 按以下顺序逐组执行，使用 `src/config.py` 预设。`exp3b` 完成后即可把该组正式日志交给 Dev-3，绘图和后续训练可并行。
 
-| 实验                             | 模型                       | 关键对照                     | 计划轮数 |
-| -------------------------------- | -------------------------- | ---------------------------- | -------: |
-| `exp3a_resnet18_imagenet_stem` | `resnet18_imagenet_stem` | ResNet 标准大图首层          |       80 |
-| `exp3b_resnet18_cifar`         | `resnet18_cifar`         | CIFAR 首层主力模型，启用增强 |      100 |
-| `exp3c_resnet18_no_aug`        | `resnet18_cifar`         | 与 exp3b 对照，仅关闭增强    |      100 |
-| `exp4_densenet_cifar`          | `densenet_cifar`         | DenseNet-BC 进阶模型         |      100 |
+```powershell
+python run_experiments.py --exp exp3b_resnet18_cifar --num-workers 0
+python run_experiments.py --exp exp3c_resnet18_no_aug --num-workers 0
+python run_experiments.py --exp exp3a_resnet18_imagenet_stem --num-workers 0
+python run_experiments.py --exp exp4_densenet_cifar --num-workers 0
+python run_experiments.py --summarize-only
+```
 
-- [ ] 训练时使用训练集更新参数、验证集选择最佳权重，避免用测试集调参。
-- [ ] 确认每组的真实 `metrics.json`、最佳权重和测试评估结果写入 `outputs/<exp_name>/`。
-- [ ] 检查日志中的实验配置、epoch 历史、验证集最佳指标及测试指标与实际运行一致。
-- [ ] 汇合 Dev-1 的 `exp0` 至 `exp2` 产物，刷新并核验全局 `outputs/summary.csv`。
-- [ ] 在全部七组真实实验产物完整后，确认 M2 数据冻结点，并勾选 OpenSpec 任务 `4.2`、`4.3`。
+- [x] 按 `exp3b`、`exp3c`、`exp3a`、`exp4` 的顺序执行正式训练并核对四组产物。
+- [x] `exp3b`、`exp3c`、`exp3a` 已通过验收，OpenSpec `4.2` 已完成。`exp3b` 的混淆矩阵和高置信度错分样例字段已核验，可用于 Dev-3 的诊断图。
+- [x] `exp4` 已通过验收。`--summarize-only` 刷新了含 Dev-1 基线的正式汇总，全表恰好 7 组，轮数依次为 `40/40/80/80/100/100/100`，全部 `smoke_test=False`。指标可追溯到对应 JSON，OpenSpec `4.3` 已完成。
+- [ ] Dev-3 补齐正式图表后，将 `outputs/summary.csv`、7 组 `metrics.json` 和 `outputs/figures/` 交给 Writer-2，确认 M2 数据冻结。
 
-**实验对照解释**：`exp3a` 与 `exp3b` 比较首层适配；`exp3b` 与 `exp3c` 比较随机数据增强影响；`exp4` 与 ResNet 主力模型比较另一种深层结构。报告结论仅基于实际日志。
+#### Dev-2 正式结果
+
+数值来自 `outputs/summary.csv` 和对应实验的 `metrics.json`。
+
+| 实验 | 轮数 | 最佳轮次 | 最佳验证准确率 | 测试准确率 | Macro-F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `exp3a_resnet18_imagenet_stem` | 80 | 80 | 88.02% | 87.24% | 0.872458 |
+| `exp3b_resnet18_cifar` | 100 | 99 | 95.22% | 94.76% | 0.947559 |
+| `exp3c_resnet18_no_aug` | 100 | 89 | 89.64% | 88.33% | 0.882826 |
+| `exp4_densenet_cifar` | 100 | 91 | 92.06% | 91.22% | 0.912260 |
+
+在同一模型和 100 轮的预设下，启用随机增强的 `exp3b` 比 `exp3c` 的测试准确率高 6.43 个百分点。四组最佳权重均在各自输出目录中。绘制主力模型的错分图时，可从 `outputs/exp3b_resnet18_cifar/metrics.json` 读取 `test.confusion_matrix` 和 `test.misclassified_samples`。
 
 ### 阶段 G：结果交接与最终验收配合
 
@@ -150,16 +169,12 @@
 
 每组实验完成后检查以下内容：
 
-- [ ] `outputs/<exp_name>/metrics.json` 存在且内容来自真实运行。
-- [ ] `outputs/<exp_name>/best_model.pdparams` 存在。
-- [ ] 实验名称、模型标识、增强开关、优化器和训练轮数与配置一致。
-- [ ] 测试指标只用于最终评估，没有用于训练过程调参或模型选择。
-- [ ] `outputs/summary.csv` 汇总本组与 Dev-1 的全部七组实验。
-- [ ] 交接给报告组的参数量和指标都可由源码或实际日志复核。
+- [x] `outputs/<exp_name>/metrics.json` 的 `smoke_test` 为 `false`，`config.epochs`、`config.planned_epochs` 与 `training.history` 长度等于预设轮数。
+- [x] 实验名、模型标识、增强开关、优化器、调度器与集中配置一致，环境字段记录运行设备及 Python、Paddle 版本，`config.seed` 为 `42`。
+- [x] `best_model.pdparams` 已保存，`training.best_epoch` 对应最高验证准确率。测试部分 `test.num_samples` 为 10,000，混淆矩阵为 `10×10` 且计数和为 10,000。
+- [ ] 发给 Dev-3 和报告组的指标可追溯至对应的正式 JSON，`exp3b` 最佳权重按需通过团队指定方式共享供 Notebook 评估。
 
 ## 四、当前边界与执行提醒
 
-- Dev-2 当前首要工作是阶段 B、C、D，即实现模型、完成校验并交付 M1。
-- 阶段 E 需要 Dev-3 的训练引擎，阶段 F 需要引擎和可用本机 GPU 环境。
-- AI Studio 是最终 Notebook 兼容验证和作业提交平台；依项目方案，Dev-2 的完整对比实验优先在本机 GPU 执行。
-- 修改共享配置、模型工厂或 OpenSpec 清单时，保留其他成员已有改动，并在验证通过后再更新任务状态。
+- 正式训练使用本机 GPU。AI Studio 的 Python 3.7、PaddlePaddle 2.2.2 运行验证随 Dev-3 的 Notebook 交付完成。
+- 四组单卡正式训练合计约 2 小时 18 分钟，按正式日志的 `training.total_train_time_sec` 相加得到 8,281.171 秒。
