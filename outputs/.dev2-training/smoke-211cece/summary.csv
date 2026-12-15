@@ -1,0 +1,8 @@
+﻿exp_name,model_name,owner,label,augment,epochs,batch_size,total_params,trainable_params,best_epoch,best_val_acc,test_acc,test_loss,macro_f1,total_train_time_sec,smoke_test,device,paddle_version,seed
+exp0_mlp,mlp,Dev-1,全连接基线,True,1,128,1710346,1708810,1,0.4064,0.4134,1.637768,0.402584,4.841,True,gpu:0,3.3.1,42
+exp1_lenet5,lenet5,Dev-1,早期浅层 CNN 基线,True,1,128,62006,62006,1,0.4382,0.4587,1.511898,0.449062,4.722,True,gpu:0,3.3.1,42
+exp2_vgg11_bn,vgg11_bn,Dev-1,深层纯 3x3 卷积堆叠代表,True,1,128,9236618,9231114,1,0.5058,0.5122,1.4792,0.478606,7.492,True,gpu:0,3.3.1,42
+exp3a_resnet18_imagenet_stem,resnet18_imagenet_stem,Dev-2,标准 ImageNet 首层 ResNet-18 对照组,True,1,128,11191242,11181642,1,0.4202,0.4255,1.579109,0.411055,7.679,True,gpu:0,3.3.1,42
+exp3b_resnet18_cifar,resnet18_cifar,Dev-2,核心主力模型（CIFAR 适配首层）,True,1,128,11183562,11173962,1,0.4452,0.4543,1.516888,0.437899,25.369,True,gpu:0,3.3.1,42
+exp3c_resnet18_no_aug,resnet18_cifar,Dev-2,主力模型去除增强的消融对照组,False,1,128,11183562,11173962,1,0.5206,0.5205,1.317523,0.504684,25.219,True,gpu:0,3.3.1,42
+exp4_densenet_cifar,densenet_cifar,Dev-2,轻量 DenseNet-BC 进阶对比组,True,1,128,181210,176122,1,0.5136,0.5058,1.397522,0.480462,21.699,True,gpu:0,3.3.1,42

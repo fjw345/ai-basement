@@ -1,0 +1,129 @@
+INFO: Could not find files for the given pattern(s).
+F:\Anaconda3\envs\ai-basement-dev2-py311\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+即将调度实验 (1 组): exp3c_resnet18_no_aug
+E:\desktop\xiti\人工智能\项目\ai-basement\src\dataset.py:30: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  batch = pickle.load(f, encoding="latin1")
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1215 20:21:46.344530 22064 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.9, Driver API Version: 13.4, Runtime API Version: 12.6
+
+============================================================
+[exp3c_resnet18_no_aug] model=resnet18_cifar | owner=Dev-2 | epochs=100 | augment=False | device=gpu:0 (NVIDIA GeForce RTX 4060 Laptop GPU)
+参数量: total=11,183,562 | trainable=11,173,962
+============================================================
+W1215 20:21:46.391530 22064 gpu_resources.cc:245] WARNING: device: 0. The installed Paddle is compiled with CUDNN 9.9, but CUDNN version in your machine is 9.5, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+F:\Anaconda3\envs\ai-basement-dev2-py311\Lib\site-packages\paddle\nn\layer\norm.py:885: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+  Epoch   1/100 | lr=0.100000 | train_loss=1.8632 train_acc=0.3672 | val_loss=1.3274 val_acc=0.5206 | 26.2s *
+  Epoch   2/100 | lr=0.099975 | train_loss=1.1188 train_acc=0.5975 | val_loss=1.1369 val_acc=0.5964 | 25.5s *
+  Epoch   3/100 | lr=0.099901 | train_loss=0.8154 train_acc=0.7097 | val_loss=0.9052 val_acc=0.6708 | 25.8s *
+  Epoch   4/100 | lr=0.099778 | train_loss=0.6349 train_acc=0.7781 | val_loss=0.6747 val_acc=0.7660 | 26.5s *
+  Epoch   5/100 | lr=0.099606 | train_loss=0.5229 train_acc=0.8184 | val_loss=0.6116 val_acc=0.7902 | 29.0s *
+  Epoch   6/100 | lr=0.099384 | train_loss=0.4322 train_acc=0.8475 | val_loss=0.6440 val_acc=0.7804 | 27.0s
+  Epoch   7/100 | lr=0.099114 | train_loss=0.3809 train_acc=0.8678 | val_loss=0.6272 val_acc=0.7806 | 27.7s
+  Epoch   8/100 | lr=0.098796 | train_loss=0.3352 train_acc=0.8836 | val_loss=0.7024 val_acc=0.7670 | 26.9s
+  Epoch   9/100 | lr=0.098429 | train_loss=0.3057 train_acc=0.8944 | val_loss=0.6526 val_acc=0.7918 | 27.5s *
+  Epoch  10/100 | lr=0.098015 | train_loss=0.2772 train_acc=0.9037 | val_loss=0.7574 val_acc=0.7788 | 26.9s
+  Epoch  11/100 | lr=0.097553 | train_loss=0.2558 train_acc=0.9104 | val_loss=0.6730 val_acc=0.7946 | 26.8s *
+  Epoch  12/100 | lr=0.097044 | train_loss=0.2357 train_acc=0.9190 | val_loss=0.7816 val_acc=0.7650 | 26.8s
+  Epoch  13/100 | lr=0.096489 | train_loss=0.2236 train_acc=0.9223 | val_loss=0.7691 val_acc=0.7698 | 26.7s
+  Epoch  14/100 | lr=0.095888 | train_loss=0.2089 train_acc=0.9268 | val_loss=0.7059 val_acc=0.7848 | 26.6s
+  Epoch  15/100 | lr=0.095241 | train_loss=0.1995 train_acc=0.9320 | val_loss=0.6724 val_acc=0.7964 | 27.4s *
+  Epoch  16/100 | lr=0.094550 | train_loss=0.1883 train_acc=0.9350 | val_loss=0.8643 val_acc=0.7562 | 28.1s
+  Epoch  17/100 | lr=0.093815 | train_loss=0.1848 train_acc=0.9361 | val_loss=0.7566 val_acc=0.7726 | 26.9s
+  Epoch  18/100 | lr=0.093037 | train_loss=0.1810 train_acc=0.9387 | val_loss=0.9036 val_acc=0.7468 | 27.3s
+  Epoch  19/100 | lr=0.092216 | train_loss=0.1728 train_acc=0.9397 | val_loss=0.7476 val_acc=0.7804 | 28.6s
+  Epoch  20/100 | lr=0.091354 | train_loss=0.1684 train_acc=0.9425 | val_loss=0.7741 val_acc=0.7762 | 28.6s
+  Epoch  21/100 | lr=0.090451 | train_loss=0.1577 train_acc=0.9455 | val_loss=0.7662 val_acc=0.7752 | 28.6s
+  Epoch  22/100 | lr=0.089508 | train_loss=0.1565 train_acc=0.9463 | val_loss=0.6851 val_acc=0.8016 | 28.6s *
+  Epoch  23/100 | lr=0.088526 | train_loss=0.1570 train_acc=0.9453 | val_loss=0.6812 val_acc=0.8052 | 28.5s *
+  Epoch  24/100 | lr=0.087506 | train_loss=0.1490 train_acc=0.9482 | val_loss=0.6887 val_acc=0.7964 | 27.6s
+  Epoch  25/100 | lr=0.086448 | train_loss=0.1493 train_acc=0.9492 | val_loss=0.6258 val_acc=0.8134 | 27.3s *
+  Epoch  26/100 | lr=0.085355 | train_loss=0.1409 train_acc=0.9519 | val_loss=0.7211 val_acc=0.7920 | 25.8s
+  Epoch  27/100 | lr=0.084227 | train_loss=0.1361 train_acc=0.9533 | val_loss=0.8145 val_acc=0.7774 | 24.9s
+  Epoch  28/100 | lr=0.083066 | train_loss=0.1234 train_acc=0.9586 | val_loss=0.7427 val_acc=0.7990 | 26.6s
+  Epoch  29/100 | lr=0.081871 | train_loss=0.1338 train_acc=0.9546 | val_loss=0.7411 val_acc=0.8004 | 27.3s
+  Epoch  30/100 | lr=0.080645 | train_loss=0.1255 train_acc=0.9574 | val_loss=0.6707 val_acc=0.8124 | 27.3s
+  Epoch  31/100 | lr=0.079389 | train_loss=0.1300 train_acc=0.9550 | val_loss=0.7818 val_acc=0.7858 | 27.3s
+  Epoch  32/100 | lr=0.078104 | train_loss=0.1220 train_acc=0.9585 | val_loss=0.6912 val_acc=0.7978 | 27.3s
+  Epoch  33/100 | lr=0.076791 | train_loss=0.1082 train_acc=0.9632 | val_loss=1.0170 val_acc=0.7474 | 27.3s
+  Epoch  34/100 | lr=0.075452 | train_loss=0.1193 train_acc=0.9600 | val_loss=0.6701 val_acc=0.8162 | 26.4s *
+  Epoch  35/100 | lr=0.074088 | train_loss=0.1055 train_acc=0.9638 | val_loss=0.7875 val_acc=0.7794 | 25.2s
+  Epoch  36/100 | lr=0.072700 | train_loss=0.1105 train_acc=0.9616 | val_loss=0.8260 val_acc=0.7784 | 25.8s
+  Epoch  37/100 | lr=0.071289 | train_loss=0.0963 train_acc=0.9679 | val_loss=0.8039 val_acc=0.7832 | 25.6s
+  Epoch  38/100 | lr=0.069857 | train_loss=0.1148 train_acc=0.9609 | val_loss=0.7095 val_acc=0.8050 | 25.7s
+  Epoch  39/100 | lr=0.068406 | train_loss=0.0875 train_acc=0.9706 | val_loss=0.7230 val_acc=0.8084 | 25.2s
+  Epoch  40/100 | lr=0.066937 | train_loss=0.0974 train_acc=0.9678 | val_loss=0.8127 val_acc=0.7776 | 25.4s
+  Epoch  41/100 | lr=0.065451 | train_loss=0.0780 train_acc=0.9740 | val_loss=0.6448 val_acc=0.8248 | 26.3s *
+  Epoch  42/100 | lr=0.063950 | train_loss=0.0973 train_acc=0.9673 | val_loss=0.6617 val_acc=0.8124 | 26.5s
+  Epoch  43/100 | lr=0.062434 | train_loss=0.0904 train_acc=0.9703 | val_loss=0.7239 val_acc=0.8056 | 25.4s
+  Epoch  44/100 | lr=0.060907 | train_loss=0.0783 train_acc=0.9748 | val_loss=0.6861 val_acc=0.8154 | 25.4s
+  Epoch  45/100 | lr=0.059369 | train_loss=0.0716 train_acc=0.9765 | val_loss=0.7992 val_acc=0.7784 | 25.4s
+  Epoch  46/100 | lr=0.057822 | train_loss=0.0787 train_acc=0.9736 | val_loss=0.6997 val_acc=0.8152 | 25.4s
+  Epoch  47/100 | lr=0.056267 | train_loss=0.0612 train_acc=0.9802 | val_loss=0.7893 val_acc=0.7908 | 25.8s
+  Epoch  48/100 | lr=0.054705 | train_loss=0.0693 train_acc=0.9780 | val_loss=0.8385 val_acc=0.7784 | 27.6s
+  Epoch  49/100 | lr=0.053140 | train_loss=0.0718 train_acc=0.9769 | val_loss=0.7204 val_acc=0.8152 | 26.9s
+  Epoch  50/100 | lr=0.051571 | train_loss=0.0528 train_acc=0.9831 | val_loss=0.8510 val_acc=0.7862 | 27.3s
+  Epoch  51/100 | lr=0.050000 | train_loss=0.0526 train_acc=0.9834 | val_loss=0.6559 val_acc=0.8242 | 28.3s
+  Epoch  52/100 | lr=0.048429 | train_loss=0.0614 train_acc=0.9804 | val_loss=0.7460 val_acc=0.8044 | 25.9s
+  Epoch  53/100 | lr=0.046860 | train_loss=0.0562 train_acc=0.9817 | val_loss=0.5784 val_acc=0.8424 | 25.5s *
+  Epoch  54/100 | lr=0.045295 | train_loss=0.0424 train_acc=0.9863 | val_loss=0.7308 val_acc=0.8162 | 25.4s
+  Epoch  55/100 | lr=0.043733 | train_loss=0.0411 train_acc=0.9866 | val_loss=0.8317 val_acc=0.7884 | 25.2s
+  Epoch  56/100 | lr=0.042178 | train_loss=0.0361 train_acc=0.9892 | val_loss=0.6720 val_acc=0.8216 | 25.2s
+  Epoch  57/100 | lr=0.040631 | train_loss=0.0313 train_acc=0.9906 | val_loss=0.7203 val_acc=0.8194 | 25.5s
+  Epoch  58/100 | lr=0.039093 | train_loss=0.0362 train_acc=0.9888 | val_loss=0.7236 val_acc=0.8242 | 25.2s
+  Epoch  59/100 | lr=0.037566 | train_loss=0.0544 train_acc=0.9822 | val_loss=0.6977 val_acc=0.8194 | 26.3s
+  Epoch  60/100 | lr=0.036050 | train_loss=0.0294 train_acc=0.9912 | val_loss=0.6188 val_acc=0.8402 | 26.2s
+  Epoch  61/100 | lr=0.034549 | train_loss=0.0094 train_acc=0.9981 | val_loss=0.4919 val_acc=0.8650 | 26.0s *
+  Epoch  62/100 | lr=0.033063 | train_loss=0.0041 train_acc=0.9995 | val_loss=0.4362 val_acc=0.8820 | 26.2s *
+  Epoch  63/100 | lr=0.031594 | train_loss=0.0014 train_acc=1.0000 | val_loss=0.4057 val_acc=0.8844 | 25.2s *
+  Epoch  64/100 | lr=0.030143 | train_loss=0.0014 train_acc=1.0000 | val_loss=0.3900 val_acc=0.8874 | 25.2s *
+  Epoch  65/100 | lr=0.028711 | train_loss=0.0015 train_acc=1.0000 | val_loss=0.3792 val_acc=0.8888 | 25.1s *
+  Epoch  66/100 | lr=0.027300 | train_loss=0.0017 train_acc=1.0000 | val_loss=0.3716 val_acc=0.8906 | 25.2s *
+  Epoch  67/100 | lr=0.025912 | train_loss=0.0017 train_acc=1.0000 | val_loss=0.3707 val_acc=0.8904 | 25.1s
+  Epoch  68/100 | lr=0.024548 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3655 val_acc=0.8904 | 25.2s
+  Epoch  69/100 | lr=0.023209 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3636 val_acc=0.8910 | 25.2s *
+  Epoch  70/100 | lr=0.021896 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3606 val_acc=0.8924 | 25.2s *
+  Epoch  71/100 | lr=0.020611 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3613 val_acc=0.8928 | 25.2s *
+  Epoch  72/100 | lr=0.019355 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3595 val_acc=0.8918 | 25.9s
+  Epoch  73/100 | lr=0.018129 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3582 val_acc=0.8938 | 26.4s *
+  Epoch  74/100 | lr=0.016934 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3580 val_acc=0.8924 | 25.7s
+  Epoch  75/100 | lr=0.015773 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3585 val_acc=0.8952 | 24.8s *
+  Epoch  76/100 | lr=0.014645 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3573 val_acc=0.8950 | 24.6s
+  Epoch  77/100 | lr=0.013552 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3583 val_acc=0.8950 | 26.0s
+  Epoch  78/100 | lr=0.012494 | train_loss=0.0019 train_acc=1.0000 | val_loss=0.3592 val_acc=0.8948 | 25.7s
+  Epoch  79/100 | lr=0.011474 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3576 val_acc=0.8946 | 25.6s
+  Epoch  80/100 | lr=0.010492 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3594 val_acc=0.8950 | 25.9s
+  Epoch  81/100 | lr=0.009549 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3587 val_acc=0.8920 | 25.7s
+  Epoch  82/100 | lr=0.008646 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3579 val_acc=0.8962 | 24.8s *
+  Epoch  83/100 | lr=0.007784 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3593 val_acc=0.8938 | 24.9s
+  Epoch  84/100 | lr=0.006963 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3579 val_acc=0.8926 | 26.1s
+  Epoch  85/100 | lr=0.006185 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3626 val_acc=0.8928 | 26.0s
+  Epoch  86/100 | lr=0.005450 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3582 val_acc=0.8958 | 27.1s
+  Epoch  87/100 | lr=0.004759 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3584 val_acc=0.8938 | 25.6s
+  Epoch  88/100 | lr=0.004112 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3612 val_acc=0.8942 | 25.4s
+  Epoch  89/100 | lr=0.003511 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3592 val_acc=0.8964 | 25.8s *
+  Epoch  90/100 | lr=0.002956 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3586 val_acc=0.8940 | 25.6s
+  Epoch  91/100 | lr=0.002447 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3592 val_acc=0.8942 | 25.6s
+  Epoch  92/100 | lr=0.001985 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3594 val_acc=0.8960 | 25.5s
+  Epoch  93/100 | lr=0.001571 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3603 val_acc=0.8940 | 25.4s
+  Epoch  94/100 | lr=0.001204 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3582 val_acc=0.8946 | 25.4s
+  Epoch  95/100 | lr=0.000886 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3597 val_acc=0.8952 | 25.3s
+  Epoch  96/100 | lr=0.000616 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3589 val_acc=0.8934 | 25.5s
+  Epoch  97/100 | lr=0.000394 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3620 val_acc=0.8952 | 25.3s
+  Epoch  98/100 | lr=0.000222 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3607 val_acc=0.8948 | 25.5s
+  Epoch  99/100 | lr=0.000099 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3614 val_acc=0.8956 | 25.3s
+  Epoch 100/100 | lr=0.000025 | train_loss=0.0018 train_acc=1.0000 | val_loss=0.3619 val_acc=0.8944 | 25.4s
+[exp3c_resnet18_no_aug] 测试集结果 (best_epoch=89, best_val_acc=0.8964): test_loss=0.3785 | test_acc=0.8833 | macro_f1=0.8828
+
+---- 汇总表已更新: E:\desktop\xiti\人工智能\项目\ai-basement\outputs\summary.csv (共 5 组) ----
+exp_name                       model_name               epochs     params  val_acc test_acc macro_f1   smoke
+------------------------------------------------------------------------------------------------------------
+exp0_mlp                       mlp                          40  1,710,346   0.5752   0.5682   0.5621   False
+exp1_lenet5                    lenet5                       40     62,006   0.6714   0.6791   0.6765   False
+exp2_vgg11_bn                  vgg11_bn                     80  9,236,618   0.9214   0.9104   0.9102   False
+exp3b_resnet18_cifar           resnet18_cifar              100 11,183,562   0.9522   0.9476   0.9476   False
+exp3c_resnet18_no_aug          resnet18_cifar              100 11,183,562   0.8964   0.8833   0.8828   False
+
+==== 实验调度结束 ====
+成功 (1): exp3c_resnet18_no_aug

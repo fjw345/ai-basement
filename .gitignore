@@ -34,3 +34,5 @@ outputs/**/*.pdmodel
 .DS_Store
 Thumbs.db
 __MACOSX/
+*.png
+知识说明
