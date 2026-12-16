@@ -35,4 +35,6 @@ outputs/**/*.pdmodel
 Thumbs.db
 __MACOSX/
 *.png
+# 例外：图表要保留
+!outputs/figures/*.png
 知识说明
