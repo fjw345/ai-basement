@@ -1,0 +1,458 @@
+{
+  "exp_name": "exp0_mlp",
+  "label": "全连接基线",
+  "owner": "Dev-1",
+  "model_name": "mlp",
+  "smoke_test": true,
+  "timestamp": "2026-12-16 11:16:03",
+  "config": {
+    "epochs": 1,
+    "planned_epochs": 40,
+    "batch_size": 128,
+    "augment": true,
+    "optimizer": {
+      "type": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "scheduler": {
+      "type": "cosine"
+    },
+    "seed": 42
+  },
+  "environment": {
+    "device": "gpu:0",
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "paddle_version": "3.3.1",
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "model_stats": {
+    "total_params": 1710346,
+    "trainable_params": 1708810
+  },
+  "training": {
+    "best_epoch": 1,
+    "best_val_acc": 0.4064,
+    "best_val_loss": 1.665208,
+    "total_train_time_sec": 7.324,
+    "best_checkpoint": "outputs/.dev3-smoke-test/exp0_mlp/best_model.pdparams",
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.973107,
+        "train_acc": 0.2958,
+        "val_loss": 1.665208,
+        "val_acc": 0.4064,
+        "lr": 0.001,
+        "epoch_time_sec": 7.296
+      }
+    ]
+  },
+  "test": {
+    "test_acc": 0.4134,
+    "macro_precision": 0.410758,
+    "macro_recall": 0.4134,
+    "macro_f1": 0.402584,
+    "confusion_matrix": [
+      [
+        568,
+        44,
+        55,
+        13,
+        10,
+        11,
+        40,
+        41,
+        157,
+        61
+      ],
+      [
+        61,
+        454,
+        22,
+        23,
+        8,
+        23,
+        32,
+        31,
+        116,
+        230
+      ],
+      [
+        128,
+        31,
+        323,
+        46,
+        79,
+        69,
+        179,
+        90,
+        23,
+        32
+      ],
+      [
+        67,
+        34,
+        77,
+        154,
+        34,
+        241,
+        199,
+        88,
+        20,
+        86
+      ],
+      [
+        58,
+        25,
+        222,
+        24,
+        236,
+        63,
+        175,
+        138,
+        25,
+        34
+      ],
+      [
+        63,
+        20,
+        111,
+        101,
+        41,
+        363,
+        139,
+        84,
+        37,
+        41
+      ],
+      [
+        13,
+        25,
+        115,
+        32,
+        80,
+        67,
+        578,
+        38,
+        8,
+        44
+      ],
+      [
+        63,
+        44,
+        72,
+        27,
+        63,
+        92,
+        62,
+        456,
+        32,
+        89
+      ],
+      [
+        200,
+        81,
+        25,
+        14,
+        9,
+        32,
+        13,
+        22,
+        479,
+        125
+      ],
+      [
+        53,
+        146,
+        16,
+        10,
+        5,
+        20,
+        46,
+        50,
+        131,
+        523
+      ]
+    ],
+    "per_class": {
+      "airplane": {
+        "class_id": 0,
+        "precision": 0.44584,
+        "recall": 0.568,
+        "f1": 0.49956,
+        "accuracy": 0.568,
+        "support": 1000
+      },
+      "automobile": {
+        "class_id": 1,
+        "precision": 0.502212,
+        "recall": 0.454,
+        "f1": 0.476891,
+        "accuracy": 0.454,
+        "support": 1000
+      },
+      "bird": {
+        "class_id": 2,
+        "precision": 0.311175,
+        "recall": 0.323,
+        "f1": 0.316977,
+        "accuracy": 0.323,
+        "support": 1000
+      },
+      "cat": {
+        "class_id": 3,
+        "precision": 0.346847,
+        "recall": 0.154,
+        "f1": 0.213296,
+        "accuracy": 0.154,
+        "support": 1000
+      },
+      "deer": {
+        "class_id": 4,
+        "precision": 0.417699,
+        "recall": 0.236,
+        "f1": 0.301597,
+        "accuracy": 0.236,
+        "support": 1000
+      },
+      "dog": {
+        "class_id": 5,
+        "precision": 0.370031,
+        "recall": 0.363,
+        "f1": 0.366482,
+        "accuracy": 0.363,
+        "support": 1000
+      },
+      "frog": {
+        "class_id": 6,
+        "precision": 0.395079,
+        "recall": 0.578,
+        "f1": 0.469346,
+        "accuracy": 0.578,
+        "support": 1000
+      },
+      "horse": {
+        "class_id": 7,
+        "precision": 0.439306,
+        "recall": 0.456,
+        "f1": 0.447498,
+        "accuracy": 0.456,
+        "support": 1000
+      },
+      "ship": {
+        "class_id": 8,
+        "precision": 0.465953,
+        "recall": 0.479,
+        "f1": 0.472387,
+        "accuracy": 0.479,
+        "support": 1000
+      },
+      "truck": {
+        "class_id": 9,
+        "precision": 0.413439,
+        "recall": 0.523,
+        "f1": 0.46181,
+        "accuracy": 0.523,
+        "support": 1000
+      }
+    },
+    "misclassified_samples": [
+      {
+        "index": 9787,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.93351
+      },
+      {
+        "index": 4231,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 7,
+        "pred_class": "horse",
+        "confidence": 0.916127
+      },
+      {
+        "index": 1307,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.899634
+      },
+      {
+        "index": 802,
+        "true_label": 4,
+        "true_class": "deer",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.891289
+      },
+      {
+        "index": 4546,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.871833
+      },
+      {
+        "index": 8883,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 1,
+        "pred_class": "automobile",
+        "confidence": 0.871617
+      },
+      {
+        "index": 3907,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 7,
+        "pred_class": "horse",
+        "confidence": 0.866245
+      },
+      {
+        "index": 9559,
+        "true_label": 1,
+        "true_class": "automobile",
+        "pred_label": 9,
+        "pred_class": "truck",
+        "confidence": 0.863157
+      },
+      {
+        "index": 7821,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.862528
+      },
+      {
+        "index": 1126,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.855289
+      },
+      {
+        "index": 2927,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.850162
+      },
+      {
+        "index": 385,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.848635
+      },
+      {
+        "index": 1399,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.848351
+      },
+      {
+        "index": 7486,
+        "true_label": 1,
+        "true_class": "automobile",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.843929
+      },
+      {
+        "index": 218,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.835017
+      },
+      {
+        "index": 9960,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.831185
+      },
+      {
+        "index": 6639,
+        "true_label": 1,
+        "true_class": "automobile",
+        "pred_label": 9,
+        "pred_class": "truck",
+        "confidence": 0.826778
+      },
+      {
+        "index": 1930,
+        "true_label": 1,
+        "true_class": "automobile",
+        "pred_label": 8,
+        "pred_class": "ship",
+        "confidence": 0.82297
+      },
+      {
+        "index": 7901,
+        "true_label": 1,
+        "true_class": "automobile",
+        "pred_label": 7,
+        "pred_class": "horse",
+        "confidence": 0.821016
+      },
+      {
+        "index": 4566,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.816447
+      },
+      {
+        "index": 9165,
+        "true_label": 4,
+        "true_class": "deer",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.815363
+      },
+      {
+        "index": 7463,
+        "true_label": 2,
+        "true_class": "bird",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.810999
+      },
+      {
+        "index": 4220,
+        "true_label": 4,
+        "true_class": "deer",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.808618
+      },
+      {
+        "index": 1223,
+        "true_label": 8,
+        "true_class": "ship",
+        "pred_label": 0,
+        "pred_class": "airplane",
+        "confidence": 0.806218
+      }
+    ],
+    "test_loss": 1.637768,
+    "num_samples": 10000
+  }
+}

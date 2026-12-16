@@ -18,7 +18,7 @@
 - [x] 3.1 [Dev-3] 实现 `src/engine.py`，封装随机种子固定、跨版本兼容标量提取、训练/验证单轮循环、基于验证集最佳 Accuracy 覆盖保存 `best_model.pdparams` 及结构化 `metrics.json` 落盘（含设备与版本元数据）
 - [x] 3.2 [Dev-3] 在 `src/engine.py` 中实现测试集全量评估与汇总聚合逻辑，计算整体 Test Accuracy、10 个类别各自的 Precision / Recall / F1 / 类别准确率、10×10 混淆矩阵与高置信度错分样例，并支持扫描 `outputs/*/metrics.json` 自动生成 `outputs/summary.csv`
 - [x] 3.3 [Dev-3] 实现 `run_experiments.py` 命令行入口，支持 `--exp <name|all>`、`--epochs` 覆盖、`--smoke-test`（1-epoch 端到端链路测试）与 `--summarize-only` 汇总刷新
-- [ ] 3.4 [Dev-3] 在本地 GPU 环境（`.venv`）执行 `run_experiments.py --exp all --smoke-test`，验证 7 组实验的训练、验证保存、测试评估、`metrics.json` 与 `summary.csv` 链路全通
+- [x] 3.4 [Dev-3] 在本地 GPU 环境（`.venv`）执行 `run_experiments.py --exp all --smoke-test`，验证 7 组实验的训练、验证保存、测试评估、`metrics.json` 与 `summary.csv` 链路全通
 
 ## 4. 方案 A 全量对比与消融实验分组执行（阶段 4 并行）
 
